@@ -370,3 +370,52 @@ async def test_birdnet_worker_logs_detection_before_render_failure(tmp_path: Pat
     assert any("First bird (0.910)" in message for message in messages)
     assert any("artwork update failed after First bird" in message for message in messages)
     assert any("Second bird" in message for message in messages)
+
+
+def test_pack_priority_preview_and_removal(tmp_path: Path):
+    from io import BytesIO
+    from PIL import Image
+
+    app = create_app(tmp_path)
+    with TestClient(app) as client:
+        authed(client)
+        base = "/api/v1"
+        settings = {"output_width": 640, "output_height": 360,
+                    "asset_pack_ids": ["second", "first"]}
+        for name, color in (("first", "red"), ("second", "blue")):
+            folder = tmp_path / "art" / "packages" / name / "illustrations"
+            folder.mkdir(parents=True)
+            Image.new("RGBA", (24, 24), color).save(folder / "apus-apus.png")
+        assert client.put(base + "/settings", json=settings).status_code == 200
+        assert client.post(base + "/detections", json={
+            "common_name": "Swift", "scientific_name": "Apus apus",
+        }).status_code == 201
+
+        def artwork_pixel():
+            response = client.get(base + "/birds/image.png",
+                                  params={"common_name": "Swift", "scientific_name": "Apus apus"})
+            return Image.open(BytesIO(response.content)).getpixel((0, 0))
+
+        assert artwork_pixel() == (0, 0, 255, 255)
+        before = client.get(base + "/display/current.json").json()
+        preview = client.post(base + "/art/preview", json={
+            "asset_pack_ids": ["first", "second"], "paper_tone": "#00ff00",
+            "display_mode": "latest_visitor",
+        })
+        assert preview.status_code == 200
+        image = Image.open(BytesIO(preview.content))
+        assert image.getpixel((0, 0))[1] > 245
+        assert image.getpixel((320, 180))[0] > 245
+        assert client.get(base + "/display/current.json").json() == before
+        assert client.get(base + "/settings").json()["asset_pack_ids"] == ["second", "first"]
+
+        assert client.delete(base + "/art/packs/second").status_code == 204
+        assert artwork_pixel() == (255, 0, 0, 255)
+        assert client.get(base + "/settings").json()["asset_pack_ids"] == ["first"]
+        assert client.delete(base + "/art/packs/second").status_code == 404
+        unused = tmp_path / "art" / "packages" / "unused" / "illustrations"
+        unused.mkdir(parents=True)
+        Image.new("RGBA", (24, 24), "green").save(unused / "apus-apus.png")
+        assert client.delete(base + "/art/packs/first").status_code == 204
+        assert client.get(base + "/settings").json()["asset_pack_ids"] == []
+        assert client.get(base + "/birds/observed").json()[0]["has_artwork"] is False

@@ -22,6 +22,7 @@ class SettingsFields(BaseModel):
     collage_hours: int = Field(default=24, ge=1, le=8760)
     confidence_threshold: float = Field(default=0.8, ge=0, le=1)
     duplicate_cooldown_minutes: int = Field(default=5, ge=0, le=1440)
+    tv_name: str = Field(default="", max_length=120)
     tv_host: str = ""
     tv_mac: str = ""
     tv_matte: str = "none"
@@ -42,6 +43,12 @@ class SettingsFields(BaseModel):
     collage_density: Literal["sparse", "standard", "full"] = "standard"
     pose_preference: Literal["balanced", "perched", "flight"] = "balanced"
     asset_pack_id: str = "all"
+    asset_pack_ids: list[str] | None = Field(default=None, max_length=512)
+
+    @property
+    def pack_selection(self) -> str | list[str]:
+        return self.asset_pack_id if self.asset_pack_ids is None else self.asset_pack_ids
+
     asset_variant: Literal["illustrations", "sketches"] = "illustrations"
     package_catalog_url: str = ""
     display_api_enabled: bool = True
@@ -50,6 +57,7 @@ class SettingsFields(BaseModel):
     occurrence_threshold: float = Field(default=0.01, ge=0, le=1)
     occurrence_max_species: int = Field(default=100, ge=1, le=1000)
     occurrence_season: Literal["current", "all_year"] = "current"
+    generation_prompt: Literal["kachoe", "field_guide", "watercolor", "graphite"] = "kachoe"
     custom_prompt_addendum: str = Field(default="", max_length=4000)
     openrouter_model: str = Field(default="", max_length=250)
 

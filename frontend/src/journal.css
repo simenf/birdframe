@@ -1,0 +1,101 @@
+@font-face {
+  font-family: Journal;
+  src: url('/fonts/LibreBaskerville-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+.journal-app {
+  --paper: #f8f7f2; --ink: #21382e; --muted: #52665a; --line: #cdd3c6; --wash: #e5ebdf; --link: #305c46;
+  color: var(--ink); background: var(--paper); min-height: 100vh;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-theme="dark"] .journal-app {
+  --paper: #19231e; --ink: #e4ebe1; --muted: #bcc9bc; --line: #495a4d; --wash: #34483b; --link: #acd4b4;
+}
+.journal-main { max-width: 1500px; padding: clamp(25px,4vw,56px) 5vw 56px; margin: auto; }
+.journal-app h1,.journal-app h2,.journal-app h3,.wordmark,.caption strong,.species-name { font-family: Journal,Georgia,serif; font-weight: 400; }
+.journal-app h1 { font-size: clamp(36px,4.3vw,65px); letter-spacing: -.04em; line-height: 1.12; margin: 0 0 10px; }
+.journal-app h2 { font-size: clamp(21px,2vw,28px); letter-spacing: -.025em; margin: 0 0 16px; }
+.journal-app h3 { margin: 20px 0 12px; }
+.journal-app a { color: var(--link); text-underline-offset: 4px; }
+.journal-app :focus-visible { outline: 3px solid #b7772c; outline-offset: 3px; }
+.journal-header { background: #17382e; color: white; padding: 0 5vw; display: flex; gap: 7vw; align-items: center; min-height: 72px; }
+.journal-header .wordmark { font-size: 25px; letter-spacing: -1px; color: white; text-decoration: none; }
+.journal-header nav { display: flex; gap: 4px; }
+.journal-header nav a { text-decoration: none; color: #d5dfd7; padding: 23px 15px; border-bottom: 3px solid transparent; }
+.journal-header nav a[aria-current] { color: white; border-color: #e0af73; }
+.station-name { margin-left: auto; font-size: 1rem; max-width: 30vw; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.subtitle { color: var(--muted); margin: 0 0 28px; }
+.journal-title,.caption,.history-strip,.journal-actions,.library-tabs { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.journal-title,.caption,.history-strip { justify-content: space-between; }
+.journal-title { align-items: baseline; margin-bottom: 26px; }
+.journal-title .subtitle { margin: 0; }
+.source-state { background: var(--wash); border-radius: 5px; padding: 6px 12px; font-size: .875rem; text-decoration: none; }
+.today-spread { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); gap: 4vw; }
+.frame-preview,.layout-preview { border: 7px solid #68523a; aspect-ratio: 16/9; border-radius: 2px; box-shadow: 0 6px 14px #282d1c24; width: 100%; background: #ece1cb; }
+.frame-preview img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.caption { padding: 13px 0; }.caption strong { font-size: 19px; }
+.journal-app small, .caption small { color: var(--muted); }
+.journal-actions { margin: 12px 0; }.journal-actions summary { cursor: pointer; }
+.visitor-link { display: block; text-decoration: none; border-top: 1px solid var(--line); }
+.visitor-link .detection { padding: 12px 0; border: 0; color: var(--ink); }
+.visitor-link .bird-thumb { height: 52px; width: 58px; object-fit: contain; background: transparent; }
+.visitor-link strong { font-family: Journal,Georgia,serif; }
+.history-strip { border-block: 1px solid var(--line); padding: 20px 0; margin-top: 34px; }
+.history-strip h2 { margin: 0; font-size: 20px; }
+.settings-spread { display: grid; grid-template-columns: minmax(175px,230px) minmax(0,1fr); gap: 4vw; }
+.section-nav { align-self: start; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+.section-nav a { text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); padding: 13px 11px; }
+.section-nav a[aria-current],.library-tabs button[aria-pressed=true] { background: var(--wash); font-weight: 600; }
+.settings-editor { min-width: 0; }.editor-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+.journal-app .layout-editor { display: grid; grid-template-columns: minmax(190px,1fr) minmax(0,1.35fr); gap: 25px; align-items: start; }
+.journal-app .layout-options { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.journal-app .layout-option { display: flex; align-items: center; gap: 12px; padding: 6px; border: 1px solid transparent; border-bottom-color: var(--line); border-radius: 3px; background: transparent; color: var(--ink); text-align: left; }
+.journal-app .layout-option.selected { border-color: #90aa92; background: var(--wash); }
+.journal-app .layout-option img { width: 74px; height: 42px; object-fit: cover; }
+.layout-editor figure { margin: 0; }.layout-editor figcaption { font-size: .875rem; color: var(--muted); }
+.library-tabs { margin-bottom: 20px; }.library-tabs button,.species-name,.specimen { border: 0; color: inherit; background: transparent; }
+.library-tabs button { padding: 9px 12px; border-radius: 4px; }.journal-app .settings-section { grid-template-columns: 1fr; gap: 10px; }
+.journal-app .stamp-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px; }
+.journal-app .bird-stamp { text-align: left; background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 14px 0; }
+.journal-app .stamp-image,.journal-app .specimen { width: 100%; background: transparent; }
+.journal-app .stamp-image img { height: 115px; width: 100%; object-fit: contain; }
+.species-name { display: block; font-size: 18px; padding: 4px 0; text-align: left; }
+.bird-detail { background: var(--wash); padding: 18px; margin: 16px 0; }.bird-detail>a:first-child { float: right; }
+@media(max-width:900px) {
+  .settings-spread { grid-template-columns: 175px minmax(0,1fr); gap: 24px; }
+  .journal-app .layout-editor { grid-template-columns: 1fr; }
+}
+@media(max-width:680px) {
+  .journal-header { flex-wrap: wrap; gap: 0; padding-top: 12px; }.journal-header nav { width: 100%; justify-content: space-between; order: 2; }
+  .journal-header nav a { padding: 10px 12px; }.station-name { max-width: 48vw; }
+  .today-spread,.settings-spread { grid-template-columns: minmax(0,1fr); gap: 23px; }
+  .section-nav { flex-direction: row; overflow-x: auto; white-space: nowrap; }.section-nav a { font-size: 1rem; }
+  .journal-app .layout-editor { display: flex; flex-direction: column-reverse; }.layout-editor>* { width: 100%; }
+  .journal-app .stamp-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .journal-app .form-grid { grid-template-columns: minmax(0,1fr); }.journal-app .api-url { overflow-wrap: anywhere; }
+}
+.journal-app .birds-page { max-width: none; }
+.journal-app .bird-stamp { outline: none; align-items: flex-start; }
+.journal-app .stamp-image { aspect-ratio: auto; min-height: 115px; border-radius: 0; }
+.journal-app .bird-stamp > em,.journal-app .bird-stamp > small { color: var(--muted); font-size: .875rem; }
+.missing-specimen { display: grid; place-items: center; min-height: 115px; width: 100%; color: var(--muted); background: var(--wash); }
+.atlas-cutout-row .missing-specimen { min-height: 56px; width: 70px; font-size: .875rem; text-align: center; }
+
+.appearance-preview { border-block: 1px solid var(--line); padding: 16px 0; margin-bottom: 22px; }
+.appearance-preview p,.pack-priority p { color: var(--muted); }
+.pack-priority { min-width: 0; margin: 20px 0; padding: 16px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.pack-priority select { max-width: 100%; }
+.pack-priority .journal-actions { margin: 6px 0 14px; }
+.journal-app .form-grid input,.journal-app .form-grid select { font-size: 1rem; min-width: 0; }
+.journal-app .help-text,.journal-app .field small,.journal-app .form-notice { color: var(--muted); }
+.journal-app { font-size: 1rem; }
+@media(max-width:680px) {
+  .station-name { max-width: 45vw; }
+  .journal-app .settings-section,.journal-app .package-entry { min-width: 0; overflow-wrap: anywhere; }
+  .journal-app .package-entry { flex-wrap: wrap; }
+}
+.journal-app .api-url { display: flex; flex-wrap: wrap; min-width: 0; }
+.journal-app .api-url code { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.journal-app .api-url code,.journal-app .package-entry small { color: var(--muted); }
+.journal-app .api-url a { color: var(--link); }
+.journal-app textarea { box-sizing: border-box; width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); resize: vertical; }

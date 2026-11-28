@@ -1,7 +1,7 @@
 export type SourceRuntime = { state: string; last_activity_at?: string | null; last_detection_at?: string | null; reconnects: number; last_error?: string | null };
 export type Health = { status: string; version: string; composition_revision: number | null; needs_setup?: boolean; needs_admin?: boolean; source?: SourceRuntime };
 export type Detection = { id: string; common_name: string; scientific_name?: string; confidence?: number; detected_at: string; source_type?: string };
-export type Display = { revision?: number; mode?: string; image_url?: string; created_at?: string; species?: Array<{ common_name: string; count?: number }> };
+export type Display = { tv_confirmed?: boolean; revision?: number; mode?: string; image_url?: string; created_at?: string; species?: Array<{ common_name: string; count?: number }> };
 export type RecentBird = { common_name: string; scientific_name?: string; count: number; confidence?: number; latest_at: string; image_url: string; has_artwork?: boolean };
 export type AtlasBird = { common_name: string; scientific_name: string; detections: number; has_artwork: boolean };
 export type LogEntry = { id: number; level: string; message: string; created_at: string };
@@ -51,6 +51,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       } catch { /* non-JSON error body */ }
       throw new ApiError(response.status, detail);
     }
+    if (response.headers.get("Content-Type") === "image/jpeg") return await response.blob() as T;
     return response.status === 204 ? (undefined as T) : response.json() as Promise<T>;
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") {
@@ -83,7 +84,10 @@ export const api = {
   pushTv: () => request<{ id: number }>("/tv/push", { method: "POST" }),
   models: () => request<Array<{ id: string; name?: string; pricing?: unknown }>>("/openrouter/models"),
   observedBirds: () => request<AtlasBird[]>("/birds/observed"),
+  generationPrompts: () => request<Array<{ id: string; name: string; direction: string }>>("/art/prompts"),
   generateArt: (body: { species: Array<{ common_name: string; scientific_name: string }>; model?: string; poses?: "one" | "both" }) => request<{ id: number }>("/art/generate", { method: "POST", body: JSON.stringify(body) }),
+  previewArtwork: (body: Record<string, unknown>) => request<Blob>("/art/preview", { method: "POST", body: JSON.stringify(body) }),
+  deletePack: (id: string) => request<void>("/art/packs/" + encodeURIComponent(id), { method: "DELETE" }),
   packs: () => request<Array<{ id: string; illustrations: number; sketches: number }>>("/art/packs"),
   packageCatalog: () => request<Array<{ id: string; version?: string; download_url: string; sha256: string }>>("/art/packages/catalog"),
   avianVisitorsCatalog: () => request<AvianVisitorsBundle[]>("/art/avianvisitors/catalog"),

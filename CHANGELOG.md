@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.2.2
+
+* Redesigned the web interface around Today, Bird atlas, and Settings. Today
+  shows the latest composition beside recent visitors and distinguishes
+  preview from confirmed Frame delivery.
+* Grouped station configuration into dedicated Settings sections, enlarged
+  small labels and controls, and made sign-out available on mobile.
+* Render a preview from unsaved Frame appearance settings using station
+  detections and the same renderer as the Frame.
+* Choose and reorder artwork packs, remove installed packs, and preview their
+  priority. Generated artwork comes first, followed by the listed packs.
+  Add the packs you want to use before saving Appearance after upgrading.
+* Choose from four generation prompts and add optional instructions for
+  individual and bulk generation.
+* Report the full weekly species count and show individual generation
+  failures in the Atlas.
+
 ## 0.2.1
 
 * Find missing artwork across the full detection history in the Atlas, including
